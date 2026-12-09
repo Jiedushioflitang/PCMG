@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcmg"
+version = "0.1.0"
+description = "PCMG for multimodal physiological signal classification"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.2,<3",
+  "numpy>=1.26,<3",
+  "scipy>=1.11,<2",
+  "scikit-learn>=1.4,<2",
+  "PyYAML>=6,<7",
+]
+
+[project.scripts]
+pcmg = "pcmg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pcmg*"]

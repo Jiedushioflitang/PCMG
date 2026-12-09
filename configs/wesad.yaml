@@ -1,0 +1,50 @@
+# Example WESAD configuration.
+dataset: wesad
+data:
+  fold: 0
+  subjects: null
+  training_scope: pooled_within_subject
+  normalize: true
+  allow_group_split: true
+model:
+  modality_dims: null  # Infer from prepared NPZ arrays.
+  num_classes: 4
+  d_model: 64
+  depth: 3
+  n_heads: 2
+  token_stride: 8
+  pool_size: 2
+  shift_radius: 2
+  cross_shift_radius: 4
+  routing: top_r
+  top_r: 1
+  routing_scores:
+    ecg: {bvp: 1.0}
+    bvp: {ecg: 1.0}
+    eda: {ecg: 1.0}
+    resp: {ecg: 1.0}
+    acc: {ecg: 1.0}
+    temp: {eda: 1.0}
+    emg: {acc: 1.0}
+  num_prototypes: 4
+  refiner_layers: 1
+  dropout: 0.1
+  readout: all
+training:
+  epochs: 80
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.01
+  patience: 15
+  label_smoothing: 0.1
+  class_balanced: true
+  diversity_weight: 0.01
+  domain_weight: 1.0
+  domain_key: subject
+  grl_lambda: 1.0
+  contrastive_weight: 0.0
+  modality_dropout: 0.0
+  gradient_clip: 1.0
+  num_workers: 0
+  cpu_threads: 4
+  deterministic: false

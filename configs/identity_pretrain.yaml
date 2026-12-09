@@ -1,0 +1,43 @@
+# Pretraining stage, followed by identity.yaml with --init-checkpoint.
+dataset: identity_pretrain
+data:
+  fold: 0
+  subjects: null
+  training_scope: identity_pretrain
+  normalize: true
+  allow_group_split: true
+model:
+  modality_dims: null
+  num_classes: 134
+  d_model: 128
+  depth: 3
+  n_heads: 4
+  token_stride: 64
+  pool_size: 4
+  shift_radius: 2
+  cross_shift_radius: 4
+  routing: top_r
+  top_r: 1
+  routing_scores:
+    ecg: {ppg: 1.0, acc: 0.2}
+    ppg: {ecg: 1.0, acc: 0.2}
+    acc: {ecg: 1.0, ppg: 0.5}
+  num_prototypes: 4
+  refiner_layers: 1
+  dropout: 0.1
+  readout: all
+training:
+  epochs: 80
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.01
+  patience: 15
+  label_smoothing: 0.1
+  diversity_weight: 0.01
+  domain_weight: 0.0
+  contrastive_weight: 0.0
+  modality_dropout: 0.15
+  gradient_clip: 1.0
+  num_workers: 0
+  cpu_threads: 4
+  deterministic: false

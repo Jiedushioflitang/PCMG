@@ -1,0 +1,40 @@
+# Each run selects one subject and one repeated trial split.
+dataset: eeg_fnirs
+data:
+  fold: 0
+  subjects: null
+  training_scope: per_subject
+  normalize: true
+  allow_group_split: false
+model:
+  modality_dims: null
+  num_classes: 5
+  d_model: 128
+  depth: 4
+  n_heads: 4
+  token_stride: 2
+  pool_size: 2
+  shift_radius: 2
+  cross_shift_radius: 4
+  routing: full
+  num_prototypes: 12
+  refiner_layers: 2
+  dropout: 0.1
+  readout: all
+training:
+  epochs: 150
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.01
+  patience: 20
+  label_smoothing: 0.1
+  class_balanced: false
+  diversity_weight: 0.01
+  domain_weight: 0.0
+  contrastive_weight: 0.1
+  contrastive_temperature: 0.1
+  modality_dropout: 0.0
+  gradient_clip: 1.0
+  num_workers: 0
+  cpu_threads: 4
+  deterministic: false
